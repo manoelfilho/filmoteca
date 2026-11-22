@@ -59,6 +59,8 @@ public struct MovieDiscoverQuery: Hashable, Sendable {
     public var minimumVoteCount: Int?
     /// Idioma original no formato ISO 639-1 (ex.: `pt`).
     public var originalLanguage: String?
+    /// Duração máxima, em minutos.
+    public var maximumRuntime: Int?
     public var includeAdult: Bool
     /// Filmes disponíveis em qualquer um destes serviços.
     public var watchProviderIDs: [WatchProvider.ID]
@@ -81,6 +83,7 @@ public struct MovieDiscoverQuery: Hashable, Sendable {
         minimumVoteAverage: Double? = nil,
         minimumVoteCount: Int? = nil,
         originalLanguage: String? = nil,
+        maximumRuntime: Int? = nil,
         includeAdult: Bool = false,
         watchProviderIDs: [WatchProvider.ID] = [],
         watchMonetizationTypes: Set<WatchMonetizationType> = [],
@@ -99,6 +102,7 @@ public struct MovieDiscoverQuery: Hashable, Sendable {
         self.minimumVoteAverage = minimumVoteAverage
         self.minimumVoteCount = minimumVoteCount
         self.originalLanguage = originalLanguage
+        self.maximumRuntime = maximumRuntime
         self.includeAdult = includeAdult
         self.watchProviderIDs = watchProviderIDs
         self.watchMonetizationTypes = watchMonetizationTypes

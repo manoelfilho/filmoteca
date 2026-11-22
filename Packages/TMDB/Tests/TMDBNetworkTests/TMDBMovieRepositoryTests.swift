@@ -106,7 +106,8 @@ struct TMDBMovieRepositoryTests {
                 excludedGenreIDs: ["27"],
                 releasedAfter: Date(timeIntervalSince1970: 946_684_800), // 2000-01-01
                 minimumVoteAverage: 7.5,
-                minimumVoteCount: 200
+                minimumVoteCount: 200,
+                maximumRuntime: 100
             )
         )
 
@@ -117,6 +118,7 @@ struct TMDBMovieRepositoryTests {
         #expect(query["primary_release_date.gte"] == "2000-01-01")
         #expect(query["vote_average.gte"] == "7.5")
         #expect(query["vote_count.gte"] == "200")
+        #expect(query["with_runtime.lte"] == "100")
     }
 
     @Test("Créditos: elenco ordenado e diretores")

@@ -76,6 +76,7 @@ enum TMDBEndpoint: Hashable, Sendable {
             parameters["vote_average.gte"] = query.minimumVoteAverage
             parameters["vote_count.gte"] = query.minimumVoteCount
             parameters["with_original_language"] = query.originalLanguage
+            parameters["with_runtime.lte"] = query.maximumRuntime
             if !query.genreIDs.isEmpty {
                 // No TMDB, vírgula = E (todos) e barra vertical = OU (qualquer um).
                 let separator = query.genreMatch == .all ? "," : "|"

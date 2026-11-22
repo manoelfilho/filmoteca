@@ -71,6 +71,29 @@ extension Container {
             )
         }
     }
+
+    /// Interpreta pedidos em linguagem natural com o modelo da Apple Intelligence.
+    var movieQueryInterpreter: Factory<any MovieQueryInterpreter> {
+        self {
+            if #available(iOS 26.0, *) {
+                FoundationModelsMovieQueryInterpreter()
+            } else {
+                UnavailableMovieQueryInterpreter()
+            }
+        }
+    }
+
+    @MainActor var tmdbSmartSearchViewModel: Factory<TMDBSmartSearchViewModel> {
+        self { @MainActor in
+            TMDBSmartSearchViewModel(
+                interpreter: self.movieQueryInterpreter(),
+                discoverMovies: self.discoverMovies(),
+                listGenres: self.listGenres(),
+                listWatchProviders: self.listWatchProviders(),
+                language: self.contentLanguage()
+            )
+        }
+    }
 }
 
 extension Container {
