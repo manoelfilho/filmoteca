@@ -38,7 +38,9 @@ final class TMDBSmartSearchViewModel {
 
     var hasNextPage: Bool { nextPage != nil }
 
-    var availability: MovieQueryInterpreterAvailability { interpreter.availability }
+    /// Guardada (e não calculada) para a tela reagir quando o modelo fica pronto.
+    private(set) var availability: MovieQueryInterpreterAvailability
+    var diagnostics: String { interpreter.diagnostics }
 
     @ObservationIgnored private let interpreter: any MovieQueryInterpreter
     @ObservationIgnored private let discoverMovies: any DiscoverMovies
@@ -61,6 +63,18 @@ final class TMDBSmartSearchViewModel {
         self.listGenres = listGenres
         self.listWatchProviders = listWatchProviders
         self.language = language
+        self.availability = interpreter.availability
+    }
+
+    /// Consulta o sistema de novo enquanto o modelo não está disponível
+    /// (ex.: Apple Intelligence terminando o download). Termina quando fica disponível.
+    func monitorAvailability() async {
+        while !Task.isCancelled {
+            let current = interpreter.availability
+            if current != availability { availability = current }
+            if current == .available { return }
+            try? await Task.sleep(for: .seconds(3))
+        }
     }
 
     func submit(_ text: String) async {

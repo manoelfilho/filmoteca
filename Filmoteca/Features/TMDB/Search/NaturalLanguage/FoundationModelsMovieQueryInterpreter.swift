@@ -30,6 +30,21 @@ nonisolated struct FoundationModelsMovieQueryInterpreter: MovieQueryInterpreter 
         }
     }
 
+    var diagnostics: String {
+        let locale = Locale.current
+        let languages = model.supportedLanguages
+            .map { $0.minimalIdentifier }
+            .sorted()
+            .joined(separator: ", ")
+        return """
+        availability: \(model.availability)
+        Locale.current: \(locale.identifier)
+        Locale.preferredLanguages: \(Locale.preferredLanguages.joined(separator: ", "))
+        supportsLocale(current): \(model.supportsLocale(locale))
+        supportedLanguages: \(languages)
+        """
+    }
+
     func interpret(_ request: String, context: MovieQueryContext) async throws -> InterpretedMovieQuery {
         let availability = availability
         guard availability == .available else { throw MovieQueryInterpreterError.unavailable(availability) }

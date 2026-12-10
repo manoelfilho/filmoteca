@@ -10,6 +10,9 @@ nonisolated protocol MovieQueryInterpreter: Sendable {
     /// Se o interpretador pode ser usado neste aparelho agora.
     var availability: MovieQueryInterpreterAvailability { get }
 
+    /// Detalhes crus do sistema (disponibilidade, idiomas), exibidos só em builds de debug.
+    var diagnostics: String { get }
+
     func interpret(_ request: String, context: MovieQueryContext) async throws -> InterpretedMovieQuery
 }
 
@@ -53,6 +56,7 @@ nonisolated enum MovieQueryInterpreterError: Error, Equatable {
 /// Usado em sistemas sem Foundation Models (antes do iOS 26): o modo IA mostra o aviso de indisponível.
 nonisolated struct UnavailableMovieQueryInterpreter: MovieQueryInterpreter {
     var availability: MovieQueryInterpreterAvailability { .deviceNotEligible }
+    var diagnostics: String { "Foundation Models indisponível (iOS < 26)" }
 
     func interpret(_ request: String, context: MovieQueryContext) async throws -> InterpretedMovieQuery {
         throw MovieQueryInterpreterError.unavailable(availability)

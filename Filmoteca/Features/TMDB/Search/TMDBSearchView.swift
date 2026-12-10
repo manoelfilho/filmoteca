@@ -131,11 +131,19 @@ struct TMDBSearchView: View {
     @ViewBuilder
     private var smartContent: some View {
         if let message = smartViewModel.availability.unavailableMessage {
-            ContentUnavailableView(
-                String(localized: "tmdb_smart_unavailable_title"),
-                systemImage: "apple.intelligence",
-                description: Text(message)
-            )
+            ContentUnavailableView {
+                Label(String(localized: "tmdb_smart_unavailable_title"), systemImage: "apple.intelligence")
+            } description: {
+                Text(message)
+            } actions: {
+                #if DEBUG
+                Text(smartViewModel.diagnostics)
+                    .font(.caption2.monospaced())
+                    .multilineTextAlignment(.leading)
+                    .textSelection(.enabled)
+                #endif
+            }
+            .task { await smartViewModel.monitorAvailability() }
         } else {
             switch smartViewModel.state {
             case .idle:
